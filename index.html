@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد سعيد ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff5ea8,#ffb6c1);
+    overflow-x:hidden;
+    color:white;
+    text-align:center;
+}
+
+section{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+#welcome h1{
+    font-size:4rem;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.1);}
+}
+
+.typewriter{
+    font-size:2rem;
+    border-right:3px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+}
+
+.slideshow{
+    width:80%;
+    max-width:700px;
+    height:450px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+.slideshow img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.countdown{
+    font-size:3rem;
+    margin:20px;
+}
+
+button{
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    font-size:1.2rem;
+    cursor:pointer;
+}
+
+#giftMessage{
+    display:none;
+    margin-top:20px;
+    font-size:2rem;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 8s linear infinite;
+    color:red;
+    font-size:25px;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+.gallery{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.gallery img{
+    width:250px;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:.5s;
+}
+
+.gallery img:hover{
+    transform:scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<section id="welcome">
+    <h1>🎂 عيد ميلاد سعيد 🎂</h1>
+    <div class="typewriter" id="typing"></div>
+</section>
+
+<section>
+    <h2>📸 ذكرياتنا الجميلة</h2>
+    <div class="slideshow">
+        <img id="slide" src="1.jpg">
+    </div>
+</section>
+
+<section>
+    <h2>⏳ العد التنازلي للمفاجأة</h2>
+    <div class="countdown" id="countdown">10</div>
+</section>
+
+<section>
+    <h2>🎁 لدي هدية لك</h2>
+    <button onclick="openGift()">افتح الهدية</button>
+
+    <div id="giftMessage">
+        ❤️ أنتِ أجمل شيء حدث في حياتي ❤️
+    </div>
+</section>
+
+<section>
+    <h2>🌹 معرض الذكريات</h2>
+
+    <div class="gallery">
+        <img src="1.jpg">
+        <img src="2.jpg">
+        <img src="3.jpg">
+    </div>
+</section>
+
+<script>
+
+// كتابة متحركة
+const text="كل عام وأنتِ بخير، أتمنى لكِ السعادة والحب والنجاح ❤️";
+let i=0;
+
+function type(){
+    if(i<text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type,70);
+    }
+}
+type();
+
+// سلايد شو
+const images=["1.jpg","2.jpg","3.jpg"];
+let current=0;
+
+setInterval(()=>{
+    current=(current+1)%images.length;
+    document.getElementById("slide").src=images[current];
+},3000);
+
+// قلوب
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+
+},400);
+
+// عد تنازلي
+let time=10;
+
+const timer=setInterval(()=>{
+    time--;
+    document.getElementById("countdown").innerHTML=time;
+
+    if(time<=0){
+        clearInterval(timer);
+        document.getElementById("countdown").innerHTML="🎉";
+    }
+},1000);
+
+// الهدية + كونفيتي
+function openGift(){
+
+document.getElementById("giftMessage").style.display="block";
+
+for(let i=0;i<200;i++){
+
+let c=document.createElement("div");
+
+c.style.position="fixed";
+c.style.left=Math.random()*100+"vw";
+c.style.top="-10px";
+c.style.width="8px";
+c.style.height="8px";
+c.style.background=
+`hsl(${Math.random()*360},100%,50%)`;
+
+c.style.animation="float 5s linear";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},5000);
+
+}
+}
+</script>
+
+</body>
+</html>
